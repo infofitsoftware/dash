@@ -1,0 +1,593 @@
+/* ============================================
+   PROFESSIONAL HEALTHCARE LIGHT THEME
+   BVS Dashboard
+   ============================================ */
+
+:root {
+  /* ============================================
+     BACKGROUND COLORS - SEMANTIC TOKENS
+     ============================================ */
+  --color-bg-primary: #F1F5F9;        /* Main background */
+  --color-bg-secondary: #FFFFFF;      /* Card/panel background */
+  --color-bg-tertiary: #E2E8F0;       /* Subtle background */
+  --color-bg-elevated: #FFFFFF;       /* Elevated surfaces */
+  --color-bg-overlay: rgba(15, 23, 42, 0.6); /* Modal overlay */
+  --color-bg-hover: rgba(241, 245, 249, 0.8); /* Hover state */
+  --color-bg-active: rgba(226, 232, 240, 0.6); /* Active state */
+  --color-bg-disabled: #F8FAFC;      /* Disabled state */
+
+  /* ============================================
+     ACCENT COLORS - BRAND PRIMARY (Healthcare Teal)
+     ============================================ */
+  --color-accent-primary: #4a90a4;    /* Main brand color */
+  --color-accent-primary-light: #6bb4c9; /* Light variant */
+  --color-accent-primary-dark: #3a7080;  /* Dark variant */
+  --color-accent-primary-muted: rgba(74, 144, 164, 0.15); /* Muted/background */
+  --color-accent-primary-hover: #5ba3b8; /* Hover state */
+  --color-accent-primary-active: #3a7080; /* Active state */
+  
+  --color-accent-secondary: #5ba3b8;  /* Secondary accent */
+  --color-accent-tertiary: #6bb4c9;    /* Tertiary accent */
+
+  /* ============================================
+     STATUS COLORS - SEMANTIC WITH VARIANTS
+     ============================================ */
+  /* Success - Green */
+  --color-success: #10b981;           /* Main success */
+  --color-success-light: #34d399;    /* Light variant */
+  --color-success-dark: #059669;      /* Dark variant */
+  --color-success-muted: rgba(16, 185, 129, 0.15); /* Muted background */
+  --color-success-text: #065f46;     /* Text on success bg (WCAG AA) */
+  
+  /* Warning - Amber */
+  --color-warning: #f59e0b;           /* Main warning */
+  --color-warning-light: #fbbf24;    /* Light variant */
+  --color-warning-dark: #d97706;     /* Dark variant */
+  --color-warning-muted: rgba(245, 158, 11, 0.15); /* Muted background */
+  --color-warning-text: #92400e;     /* Text on warning bg (WCAG AA) */
+  
+  /* Danger - Red */
+  --color-danger: #ef4444;            /* Main danger */
+  --color-danger-light: #f87171;     /* Light variant */
+  --color-danger-dark: #dc2626;      /* Dark variant */
+  --color-danger-muted: rgba(239, 68, 68, 0.15); /* Muted background */
+  --color-danger-text: #991b1b;     /* Text on danger bg (WCAG AA) */
+  
+  /* Info - Indigo */
+  --color-info: #6366f1;              /* Main info */
+  --color-info-light: #818cf8;       /* Light variant */
+  --color-info-dark: #4f46e5;        /* Dark variant */
+  --color-info-muted: rgba(99, 102, 241, 0.15); /* Muted background */
+  --color-info-text: #312e81;        /* Text on info bg (WCAG AA) */
+
+  /* ============================================
+     TEXT COLORS - SEMANTIC HIERARCHY
+     ============================================ */
+  --color-text-primary: #0f172a;      /* Main text (WCAG AAA: 15.8:1) */
+  --color-text-secondary: #475569;     /* Secondary text (WCAG AA: 6.2:1) */
+  --color-text-muted: #64748b;        /* Muted text (WCAG AA: 4.8:1) */
+  --color-text-disabled: #94a3b8;     /* Disabled text */
+  --color-text-accent: #4a90a4;       /* Accent text */
+  --color-text-inverse: #FFFFFF;      /* Text on dark backgrounds */
+  --color-text-on-primary: #FFFFFF;   /* Text on primary accent */
+  --color-text-on-success: #FFFFFF;   /* Text on success */
+  --color-text-on-warning: #FFFFFF;   /* Text on warning */
+  --color-text-on-danger: #FFFFFF;    /* Text on danger */
+  --color-text-on-info: #FFFFFF;      /* Text on info */
+
+  /* ============================================
+     BORDER COLORS - SEMANTIC STATES
+     ============================================ */
+  --color-border: rgba(148, 163, 184, 0.2); /* Default border */
+  --color-border-light: rgba(148, 163, 184, 0.1); /* Light border */
+  --color-border-medium: rgba(148, 163, 184, 0.3); /* Medium border */
+  --color-border-strong: rgba(148, 163, 184, 0.5); /* Strong border */
+  --color-border-hover: rgba(74, 144, 164, 0.4); /* Hover border */
+  --color-border-active: rgba(74, 144, 164, 0.6); /* Active border */
+  --color-border-focus: rgba(74, 144, 164, 0.8); /* Focus border */
+  --color-border-error: rgba(239, 68, 68, 0.4); /* Error border */
+  --color-border-success: rgba(16, 185, 129, 0.4); /* Success border */
+
+  /* Glassmorphism - Subtle */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --glass-blur: 8px;
+
+  /* Shadows - Professional (light theme) */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Typography - Font Families */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Typography - Font Sizes (8px base scale) */
+  --font-size-xs: 0.5rem;      /* 8px */
+  --font-size-sm: 0.625rem;   /* 10px */
+  --font-size-base: 0.75rem;  /* 12px */
+  --font-size-md: 0.875rem;   /* 14px */
+  --font-size-lg: 1rem;       /* 16px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;   /* 24px */
+  --font-size-3xl: 2rem;     /* 32px */
+  --font-size-4xl: 2.5rem;   /* 40px */
+
+  /* Typography - Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typography - Line Heights */
+  --line-height-tight: 1.2;      /* For headings */
+  --line-height-snug: 1.3;       /* For subheadings */
+  --line-height-normal: 1.5;     /* For body text */
+  --line-height-relaxed: 1.6;    /* For long-form content */
+
+  /* Typography - Letter Spacing */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.01em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+  --letter-spacing-uppercase: 0.05em; /* For uppercase labels */
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ============================================
+     SPACING SCALE - 8px BASE SYSTEM
+     ============================================ */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px - base unit */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.5rem;    /* 24px */
+  --spacing-6: 2rem;      /* 32px */
+  --spacing-7: 3rem;      /* 48px */
+  --spacing-8: 4rem;      /* 64px */
+  --spacing-9: 5rem;      /* 80px */
+  --spacing-10: 6rem;     /* 96px */
+  --spacing-12: 8rem;     /* 128px */
+  --spacing-16: 12rem;    /* 192px */
+  --spacing-20: 16rem;    /* 256px */
+
+  /* ============================================
+     LAYOUT - CONTAINER MAX WIDTHS
+     ============================================ */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+  --container-3xl: 1800px;
+  --container-4xl: 1920px;
+
+  /* ============================================
+     LAYOUT - GRID SYSTEM
+     ============================================ */
+  --grid-columns: 12;
+  --grid-gap: var(--spacing-4); /* 16px default */
+  --grid-gap-sm: var(--spacing-2); /* 8px small */
+  --grid-gap-md: var(--spacing-4); /* 16px medium */
+  --grid-gap-lg: var(--spacing-6); /* 32px large */
+  --grid-gap-xl: var(--spacing-8); /* 64px extra large */
+
+  /* ============================================
+     LAYOUT - VERTICAL RHYTHM
+     ============================================ */
+  --vertical-rhythm-base: var(--spacing-4); /* 16px base */
+  --vertical-rhythm-small: var(--spacing-2); /* 8px small */
+  --vertical-rhythm-medium: var(--spacing-5); /* 24px medium */
+  --vertical-rhythm-large: var(--spacing-6); /* 32px large */
+  --vertical-rhythm-xl: var(--spacing-8); /* 64px extra large */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md); /* 14px base */
+  line-height: var(--line-height-normal); /* 1.5 */
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-tertiary);
+  border-radius: 4px;
+  border: 2px solid var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent-primary);
+  color: #FFFFFF;
+}
+
+/* ============================================
+   ACCESSIBILITY - FOCUS INDICATORS
+   ============================================ */
+
+/* High contrast focus indicators for keyboard navigation */
+*:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove default focus outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Enhanced focus for interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-accent-primary-muted);
+}
+
+/* Focus for custom components */
+.btn:focus-visible,
+.sidebar-item:focus-visible,
+.filter-segment-btn:focus-visible,
+.filter-btn:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-accent-primary-muted);
+}
+
+/* Focus trap indicator */
+.focus-trap-active {
+  position: relative;
+}
+
+.focus-trap-active::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px dashed var(--color-accent-primary);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================
+   ACCESSIBILITY - SCREEN READER ONLY
+   ============================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ============================================
+   ACCESSIBILITY - ARIA LIVE REGIONS
+   ============================================ */
+
+/* Only hide ARIA live regions that are meant to be screen-reader only */
+[role="status"]:not(.metric-value):not(.record-count-badge),
+[role="alert"]:not(.metric-value):not(.record-count-badge),
+[aria-live]:not(.metric-value):not(.record-count-badge):not([class*="metric"]):not([class*="record"]) {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Keep visible elements with aria-live visible */
+.metric-value[aria-live],
+.record-count-badge[aria-live] {
+  position: static !important;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* ============================================
+   ACCESSIBILITY - REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* Code blocks */
+code {
+  font-family: var(--font-mono);
+  background: var(--color-bg-tertiary);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}
+
+/* Links */
+a {
+  color: var(--color-accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent-tertiary);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM - HEADING HIERARCHY
+   ============================================ */
+
+/* Heading Styles - Semantic HTML */
+h1, .h1 {
+  font-size: var(--font-size-4xl);      /* 40px */
+  font-weight: var(--font-weight-bold);  /* 700 */
+  line-height: var(--line-height-tight); /* 1.2 */
+  letter-spacing: var(--letter-spacing-tight); /* -0.02em */
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-size: var(--font-size-3xl);      /* 32px */
+  font-weight: var(--font-weight-bold);  /* 700 */
+  line-height: var(--line-height-tight); /* 1.2 */
+  letter-spacing: var(--letter-spacing-tight); /* -0.02em */
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-size: var(--font-size-2xl);      /* 24px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  line-height: var(--line-height-snug);  /* 1.3 */
+  letter-spacing: var(--letter-spacing-tight); /* -0.02em */
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+h4, .h4 {
+  font-size: var(--font-size-xl);       /* 20px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  line-height: var(--line-height-snug); /* 1.3 */
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+h5, .h5 {
+  font-size: var(--font-size-lg);       /* 16px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+h6, .h6 {
+  font-size: var(--font-size-md);       /* 14px */
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITY CLASSES
+   ============================================ */
+
+/* Font Size Utilities */
+.text-xs { font-size: var(--font-size-xs); }      /* 8px */
+.text-sm { font-size: var(--font-size-sm); }      /* 10px */
+.text-base { font-size: var(--font-size-base); }  /* 12px */
+.text-md { font-size: var(--font-size-md); }      /* 14px */
+.text-lg { font-size: var(--font-size-lg); }      /* 16px */
+.text-xl { font-size: var(--font-size-xl); }      /* 20px */
+.text-2xl { font-size: var(--font-size-2xl); }    /* 24px */
+.text-3xl { font-size: var(--font-size-3xl); }    /* 32px */
+.text-4xl { font-size: var(--font-size-4xl); }    /* 40px */
+
+/* Font Weight Utilities */
+.font-normal { font-weight: var(--font-weight-normal); }    /* 400 */
+.font-medium { font-weight: var(--font-weight-medium); }    /* 500 */
+.font-semibold { font-weight: var(--font-weight-semibold); } /* 600 */
+.font-bold { font-weight: var(--font-weight-bold); }        /* 700 */
+
+/* Line Height Utilities */
+.leading-tight { line-height: var(--line-height-tight); }     /* 1.2 */
+.leading-snug { line-height: var(--line-height-snug); }       /* 1.3 */
+.leading-normal { line-height: var(--line-height-normal); }   /* 1.5 */
+.leading-relaxed { line-height: var(--line-height-relaxed); } /* 1.6 */
+
+/* Letter Spacing Utilities */
+.tracking-tighter { letter-spacing: var(--letter-spacing-tighter); }
+.tracking-tight { letter-spacing: var(--letter-spacing-tight); }
+.tracking-normal { letter-spacing: var(--letter-spacing-normal); }
+.tracking-wide { letter-spacing: var(--letter-spacing-wide); }
+.tracking-wider { letter-spacing: var(--letter-spacing-wider); }
+.tracking-widest { letter-spacing: var(--letter-spacing-widest); }
+.tracking-uppercase { letter-spacing: var(--letter-spacing-uppercase); }
+
+/* Text Color Utilities */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-disabled { color: var(--color-text-disabled); }
+.text-accent { color: var(--color-text-accent); }
+.text-inverse { color: var(--color-text-inverse); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+.text-info { color: var(--color-info); }
+.text-on-primary { color: var(--color-text-on-primary); }
+.text-on-success { color: var(--color-text-on-success); }
+.text-on-warning { color: var(--color-text-on-warning); }
+.text-on-danger { color: var(--color-text-on-danger); }
+.text-on-info { color: var(--color-text-on-info); }
+
+/* Text Transform Utilities */
+.uppercase { text-transform: uppercase; letter-spacing: var(--letter-spacing-uppercase); }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+
+/* Text Alignment Utilities */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Text Truncation Utilities */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

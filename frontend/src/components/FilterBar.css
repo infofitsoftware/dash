@@ -1,0 +1,217 @@
+/* ============================================
+   FILTER BAR - SEGMENTED CONTROL STYLE
+   ============================================ */
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === SEGMENTED BUTTON GROUP === */
+.filter-segment-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 0;
+  height: 40px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Individual segment buttons */
+.filter-segment-btn {
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  border-radius: calc(var(--radius-md) - 3px);
+  cursor: pointer;
+  font-size: var(--font-size-base);    /* 12px */
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  color: var(--color-text-secondary);
+  transition: all var(--duration-fast) var(--ease-in-out),
+              transform var(--duration-instant) var(--ease-in-out),
+              background-color var(--duration-fast) var(--ease-in-out);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  position: relative;
+  letter-spacing: var(--letter-spacing-wide); /* 0.01em */
+  transform: translateZ(0); /* Enable hardware acceleration */
+}
+
+.filter-segment-btn:hover {
+  color: var(--color-text-primary);
+  background: var(--glass-bg-hover);
+  transform: scale(1.05);
+}
+
+.filter-segment-btn.active {
+  background: var(--color-accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(74, 144, 164, 0.3);
+  animation: scaleIn var(--duration-fast) var(--ease-out);
+}
+
+.filter-segment-btn.active:hover {
+  background: var(--color-accent-secondary);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.filter-segment-btn:active {
+  transform: scale(0.95);
+}
+
+/* Vertical divider between time presets and calendar icon */
+.filter-segment-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+/* Calendar icon segment */
+.filter-segment-icon {
+  padding: 0 10px;
+  min-width: 34px;
+}
+
+.filter-segment-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Standalone filter button (for tenant dropdown) */
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-base);    /* 12px */
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  color: var(--color-text-secondary);
+  transition: all var(--duration-fast) var(--ease-in-out),
+              transform var(--duration-instant) var(--ease-in-out);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.filter-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.filter-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.filter-btn.active {
+  background: var(--color-accent-muted);
+  color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+}
+
+.filter-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+    gap: var(--spacing-3); /* 12px */
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .filter-segment-group {
+    height: var(--touch-target-min); /* 44px */
+    padding: 3px;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-segment-btn {
+    padding: 0 var(--spacing-3); /* 0 12px */
+    font-size: var(--font-size-sm); /* 10px */
+    min-height: var(--touch-target-min); /* 44px */
+    flex-shrink: 0;
+  }
+
+  .filter-segment-icon {
+    padding: 0 var(--spacing-2); /* 0 8px */
+    min-width: var(--touch-target-min); /* 44px */
+    min-height: var(--touch-target-min); /* 44px */
+  }
+
+  .filter-segment-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .filter-segment-divider {
+    height: 20px;
+    margin: 0 var(--spacing-1); /* 0 4px */
+  }
+
+  .filter-btn {
+    width: 100%;
+    min-height: var(--touch-target-min); /* 44px */
+    padding: var(--spacing-3) var(--spacing-4); /* 12px 16px */
+    font-size: var(--font-size-md); /* 14px */
+    justify-content: space-between;
+  }
+
+  .filter-dropdown-wrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-segment-group {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--touch-target-min); /* 44px */
+  }
+
+  .filter-segment-btn {
+    flex: 1 1 auto;
+    min-width: calc(50% - 6px);
+  }
+
+  .filter-segment-icon {
+    flex: 0 0 auto;
+  }
+}

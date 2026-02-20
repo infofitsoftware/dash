@@ -1,0 +1,39 @@
+/* ============================================
+   LOADING STATE - ERROR & RETRY
+   ============================================ */
+
+.loading-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4); /* 16px */
+  padding: var(--spacing-6); /* 32px */
+  text-align: center;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.error-icon {
+  font-size: var(--font-size-4xl);     /* 40px */
+  opacity: 0.7;
+}
+
+.error-message {
+  font-size: var(--font-size-md);      /* 14px */
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  max-width: 400px;
+}
+
+.error-retry-btn {
+  margin-top: var(--spacing-2); /* 8px */
+}
+
+.loading-state-progress {
+  width: 100%;
+  padding: var(--spacing-4); /* 16px */
+}

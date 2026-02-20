@@ -1,0 +1,188 @@
+/* ============================================
+   COLOR SYSTEM - CENTRALIZED DEFINITIONS
+   Professional Healthcare Dashboard
+   ============================================
+   
+   This file contains all color definitions for the design system.
+   All colors are defined as CSS custom properties for easy theming.
+   
+   WCAG AA Compliance:
+   - Normal text: minimum 4.5:1 contrast ratio
+   - Large text: minimum 3:1 contrast ratio
+   - UI components: minimum 3:1 contrast ratio
+   ============================================ */
+
+/* ============================================
+   NEUTRAL COLORS - GRAYSCALE PALETTE
+   ============================================ */
+:root {
+  /* Neutral grays for backgrounds and borders */
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0F172A;
+}
+
+/* ============================================
+   GRADIENT DEFINITIONS
+   ============================================ */
+:root {
+  /* Primary Gradients */
+  --gradient-primary: linear-gradient(135deg, #4a90a4 0%, #5ba3b8 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(74, 144, 164, 0.1) 0%, rgba(91, 163, 184, 0.1) 100%);
+  --gradient-primary-strong: linear-gradient(135deg, #3a7080 0%, #4a90a4 100%);
+  
+  /* Background Gradients */
+  --gradient-bg-subtle: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  --gradient-bg-card: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  --gradient-bg-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.95) 100%);
+  
+  /* Status Gradients */
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  --gradient-info: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+  
+  /* Glassmorphism Gradients */
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  --gradient-glass-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+/* ============================================
+   DARK MODE COLOR TOKENS (Future Implementation)
+   ============================================
+   Structure prepared for dark mode support.
+   To enable: add [data-theme="dark"] selector
+   ============================================ */
+[data-theme="dark"] {
+  /* Background Colors - Dark Mode */
+  --color-bg-primary: #0F172A;
+  --color-bg-secondary: #1E293B;
+  --color-bg-tertiary: #334155;
+  --color-bg-elevated: #1E293B;
+  --color-bg-overlay: rgba(15, 23, 42, 0.8);
+  --color-bg-hover: rgba(30, 41, 59, 0.8);
+  --color-bg-active: rgba(51, 65, 85, 0.6);
+  --color-bg-disabled: #1E293B;
+  
+  /* Text Colors - Dark Mode */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-disabled: #64748B;
+  --color-text-inverse: #0F172A;
+  
+  /* Border Colors - Dark Mode */
+  --color-border: rgba(148, 163, 184, 0.2);
+  --color-border-light: rgba(148, 163, 184, 0.1);
+  --color-border-medium: rgba(148, 163, 184, 0.3);
+  --color-border-strong: rgba(148, 163, 184, 0.5);
+  
+  /* Shadows - Dark Mode */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   COLOR UTILITY CLASSES
+   ============================================ */
+
+/* Background Color Utilities */
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-tertiary { background-color: var(--color-bg-tertiary); }
+.bg-elevated { background-color: var(--color-bg-elevated); }
+.bg-overlay { background-color: var(--color-bg-overlay); }
+.bg-hover { background-color: var(--color-bg-hover); }
+.bg-active { background-color: var(--color-bg-active); }
+.bg-disabled { background-color: var(--color-bg-disabled); }
+
+/* Accent Background Utilities */
+.bg-accent { background-color: var(--color-accent-primary); }
+.bg-accent-light { background-color: var(--color-accent-primary-light); }
+.bg-accent-dark { background-color: var(--color-accent-primary-dark); }
+.bg-accent-muted { background-color: var(--color-accent-primary-muted); }
+
+/* Status Background Utilities */
+.bg-success { background-color: var(--color-success); }
+.bg-success-light { background-color: var(--color-success-light); }
+.bg-success-dark { background-color: var(--color-success-dark); }
+.bg-success-muted { background-color: var(--color-success-muted); }
+
+.bg-warning { background-color: var(--color-warning); }
+.bg-warning-light { background-color: var(--color-warning-light); }
+.bg-warning-dark { background-color: var(--color-warning-dark); }
+.bg-warning-muted { background-color: var(--color-warning-muted); }
+
+.bg-danger { background-color: var(--color-danger); }
+.bg-danger-light { background-color: var(--color-danger-light); }
+.bg-danger-dark { background-color: var(--color-danger-dark); }
+.bg-danger-muted { background-color: var(--color-danger-muted); }
+
+.bg-info { background-color: var(--color-info); }
+.bg-info-light { background-color: var(--color-info-light); }
+.bg-info-dark { background-color: var(--color-info-dark); }
+.bg-info-muted { background-color: var(--color-info-muted); }
+
+/* Border Color Utilities */
+.border-default { border-color: var(--color-border); }
+.border-light { border-color: var(--color-border-light); }
+.border-medium { border-color: var(--color-border-medium); }
+.border-strong { border-color: var(--color-border-strong); }
+.border-hover { border-color: var(--color-border-hover); }
+.border-active { border-color: var(--color-border-active); }
+.border-focus { border-color: var(--color-border-focus); }
+.border-error { border-color: var(--color-border-error); }
+.border-success { border-color: var(--color-border-success); }
+.border-accent { border-color: var(--color-accent-primary); }
+
+/* ============================================
+   GRADIENT UTILITY CLASSES
+   ============================================ */
+.gradient-primary { background: var(--gradient-primary); }
+.gradient-primary-subtle { background: var(--gradient-primary-subtle); }
+.gradient-primary-strong { background: var(--gradient-primary-strong); }
+
+.gradient-bg-subtle { background: var(--gradient-bg-subtle); }
+.gradient-bg-card { background: var(--gradient-bg-card); }
+.gradient-bg-overlay { background: var(--gradient-bg-overlay); }
+
+.gradient-success { background: var(--gradient-success); }
+.gradient-warning { background: var(--gradient-warning); }
+.gradient-danger { background: var(--gradient-danger); }
+.gradient-info { background: var(--gradient-info); }
+
+.gradient-glass { background: var(--gradient-glass); }
+.gradient-glass-hover { background: var(--gradient-glass-hover); }
+
+/* ============================================
+   NEUTRAL COLOR UTILITIES
+   ============================================ */
+.bg-neutral-50 { background-color: var(--color-neutral-50); }
+.bg-neutral-100 { background-color: var(--color-neutral-100); }
+.bg-neutral-200 { background-color: var(--color-neutral-200); }
+.bg-neutral-300 { background-color: var(--color-neutral-300); }
+.bg-neutral-400 { background-color: var(--color-neutral-400); }
+.bg-neutral-500 { background-color: var(--color-neutral-500); }
+.bg-neutral-600 { background-color: var(--color-neutral-600); }
+.bg-neutral-700 { background-color: var(--color-neutral-700); }
+.bg-neutral-800 { background-color: var(--color-neutral-800); }
+.bg-neutral-900 { background-color: var(--color-neutral-900); }
+
+.text-neutral-50 { color: var(--color-neutral-50); }
+.text-neutral-100 { color: var(--color-neutral-100); }
+.text-neutral-200 { color: var(--color-neutral-200); }
+.text-neutral-300 { color: var(--color-neutral-300); }
+.text-neutral-400 { color: var(--color-neutral-400); }
+.text-neutral-500 { color: var(--color-neutral-500); }
+.text-neutral-600 { color: var(--color-neutral-600); }
+.text-neutral-700 { color: var(--color-neutral-700); }
+.text-neutral-800 { color: var(--color-neutral-800); }
+.text-neutral-900 { color: var(--color-neutral-900); }

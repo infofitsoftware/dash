@@ -1,0 +1,88 @@
+/* ============================================
+   BREADCRUMBS - NAVIGATION COMPONENT
+   ============================================ */
+
+.breadcrumbs {
+  margin-bottom: var(--spacing-4); /* 16px */
+}
+
+.breadcrumbs-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2); /* 8px */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2); /* 8px */
+}
+
+.breadcrumbs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1); /* 4px */
+  padding: var(--spacing-1) var(--spacing-2); /* 4px 8px */
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);      /* 10px */
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.breadcrumbs-link:hover {
+  color: var(--color-accent-primary);
+  background: var(--color-accent-primary-muted);
+}
+
+.breadcrumbs-link:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.breadcrumbs-current {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1); /* 4px */
+  padding: var(--spacing-1) var(--spacing-2); /* 4px 8px */
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);      /* 10px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  line-height: var(--line-height-normal); /* 1.5 */
+}
+
+.breadcrumbs-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.breadcrumbs-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.breadcrumbs-label {
+  white-space: nowrap;
+}
+
+.breadcrumbs-separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  margin: 0 var(--spacing-1); /* 0 4px */
+}
+
+.breadcrumbs-separator svg {
+  width: 6px;
+  height: 6px;
+}

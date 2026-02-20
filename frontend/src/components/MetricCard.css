@@ -1,0 +1,329 @@
+/* ============================================
+   METRIC CARD - GLASSMORPHISM STYLE
+   ============================================ */
+
+.metric-card {
+  background: var(--color-bg-secondary);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  padding: var(--spacing-6); /* 32px - more spacious */
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  min-height: 140px; /* Increased from 120px */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: default;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08); /* Enhanced shadow */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+/* Hover elevation effect - More dramatic */
+.metric-card:hover {
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 8px 24px rgba(74, 144, 164, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1); /* Stronger shadow with accent color */
+  transform: translateY(-4px); /* More noticeable lift */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+/* Enhanced top accent line */
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
+  opacity: 0.7;
+  transition: all var(--transition-normal);
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+  height: 4px;
+  box-shadow: 0 2px 8px rgba(74, 144, 164, 0.3);
+}
+
+/* Loading shimmer effect */
+.metric-card.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Value change animation */
+.metric-value {
+  transition: transform var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-in-out);
+  transform: translateZ(0); /* Enable hardware acceleration */
+}
+
+.metric-card:hover .metric-value {
+  transform: scale(1.04);
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+/* Label */
+.metric-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);      /* 10px - slightly larger */
+  margin-bottom: var(--spacing-3); /* 12px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-uppercase); /* 0.05em */
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2); /* 8px */
+  line-height: var(--line-height-snug); /* 1.3 */
+  min-height: 36px; /* Increased */
+}
+
+.metric-label::before {
+  content: '';
+  width: 10px; /* Larger */
+  height: 10px; /* Larger */
+  background: var(--color-accent-primary);
+  border-radius: 3px; /* More rounded */
+  opacity: 0.8;
+  box-shadow: 0 2px 4px rgba(74, 144, 164, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.metric-card:hover .metric-label::before {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(74, 144, 164, 0.3);
+}
+
+/* Value - More prominent */
+.metric-value {
+  font-size: var(--font-size-4xl);     /* 40px - larger */
+  font-weight: var(--font-weight-bold); /* 700 */
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-3); /* 12px */
+  line-height: var(--line-height-tight); /* 1.2 */
+  letter-spacing: var(--letter-spacing-tight); /* -0.02em */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow for depth */
+}
+
+/* Change indicator */
+.metric-change {
+  font-size: var(--font-size-md);      /* 14px */
+  font-weight: var(--font-weight-semibold); /* 600 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.change-percent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2); /* 8px */
+  padding: var(--spacing-2) var(--spacing-3); /* 8px 12px */
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold); /* 600 */
+  font-size: var(--font-size-base);    /* 12px - larger */
+  line-height: var(--line-height-normal); /* 1.5 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  transition: all var(--transition-fast);
+}
+
+.change-percent:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Positive change */
+.metric-change[style*="rgb(16, 185, 129)"] .change-percent,
+.metric-change[style*="#10b981"] .change-percent,
+.metric-change[style*="rgb(39, 174, 96)"] .change-percent {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--color-success) !important;
+}
+
+/* Negative change */
+.metric-change[style*="rgb(239, 68, 68)"] .change-percent,
+.metric-change[style*="#ef4444"] .change-percent,
+.metric-change[style*="rgb(231, 76, 60)"] .change-percent {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--color-danger) !important;
+}
+
+/* Trend arrows styling */
+.change-percent .trend-up {
+  color: var(--color-success);
+}
+
+.change-percent .trend-down {
+  color: var(--color-danger);
+}
+
+/* Neutral change (no comparison data) */
+.metric-change-neutral {
+  opacity: 0.6;
+}
+
+.change-percent-neutral {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.8rem;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+@media (max-width: 768px) {
+  .metric-card {
+    padding: var(--spacing-4); /* 16px */
+    min-height: 120px;
+  }
+
+  .metric-label {
+    font-size: var(--font-size-sm); /* 10px */
+    margin-bottom: var(--spacing-2); /* 8px */
+  }
+
+  .metric-value {
+    font-size: var(--font-size-2xl); /* 20px */
+    margin-bottom: var(--spacing-2); /* 8px */
+  }
+
+  .metric-change {
+    font-size: var(--font-size-xs); /* 8px */
+  }
+
+  .metric-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .metric-card {
+    padding: var(--spacing-3); /* 12px */
+    min-height: 100px;
+  }
+
+  .metric-value {
+    font-size: var(--font-size-xl); /* 18px */
+  }
+
+  .metric-label {
+    font-size: var(--font-size-xs); /* 8px */
+  }
+}
+  .metric-card {
+    padding: var(--spacing-5); /* 24px */
+  }
+
+  .metric-value {
+    font-size: var(--font-size-2xl); /* 24px */
+  }
+}
+
+/* Different accent colors for variety */
+.metric-card:nth-child(2) .metric-label::before {
+  background: var(--color-accent-secondary);
+}
+
+.metric-card:nth-child(3) .metric-label::before {
+  background: var(--color-success);
+}
+
+.metric-card:nth-child(4) .metric-label::before {
+  background: var(--color-info);
+}
+
+.metric-card:nth-child(5) .metric-label::before {
+  background: var(--color-warning);
+}
+
+/* Info icon */
+.metric-info-icon {
+  font-size: var(--font-size-xs);      /* 8px */
+  color: var(--color-text-muted);
+  cursor: help;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.metric-card:hover .metric-info-icon {
+  opacity: 1;
+}
+
+/* Subtext below value */
+.metric-subtext {
+  font-size: var(--font-size-base);    /* 12px */
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium); /* 500 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  padding: 4px 0;
+}
+
+/* Tooltip */
+.metric-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);    /* 12px */
+  font-weight: var(--font-weight-normal); /* 400 */
+  line-height: var(--line-height-normal); /* 1.5 */
+  max-width: 250px;
+  width: max-content;
+  z-index: 100;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}
+
+.metric-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--color-bg-secondary);
+}

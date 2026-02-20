@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>BVS Dashboard - Healthcare Analytics Platform</title>
+    <meta name="title" content="BVS Dashboard - Healthcare Analytics Platform" />
+    <meta name="description" content="Professional healthcare analytics dashboard providing real-time insights, adoption metrics, and comprehensive reporting for Bells Virtual Scribe platform." />
+    <meta name="keywords" content="healthcare analytics, virtual scribe, medical transcription, healthcare dashboard, BVS, analytics platform" />
+    <meta name="author" content="Bells Virtual Scribe" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    
+    <!-- Theme & App Icons -->
+    <meta name="theme-color" content="#4A90A4" />
+    <meta name="msapplication-TileColor" content="#4A90A4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BVS Dashboard" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dashboard.bellsvirtualscribe.com/" />
+    <meta property="og:title" content="BVS Dashboard - Healthcare Analytics Platform" />
+    <meta property="og:description" content="Professional healthcare analytics dashboard providing real-time insights and comprehensive reporting." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="BVS Dashboard" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://dashboard.bellsvirtualscribe.com/" />
+    <meta name="twitter:title" content="BVS Dashboard - Healthcare Analytics Platform" />
+    <meta name="twitter:description" content="Professional healthcare analytics dashboard providing real-time insights and comprehensive reporting." />
+    <meta name="twitter:image" content="/twitter-image.png" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root">
+      <style>
+        body {
+          background-color: #0a0f1a;
+          margin: 0;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .app-loader {
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          color: #f1f5f9;
+          font-weight: 500;
+          letter-spacing: 2px;
+          gap: 40px;
+          background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 100%);
+          position: relative;
+          overflow: hidden;
+        }
+
+        /* Animated background gradient orbs */
+        .app-loader::before,
+        .app-loader::after {
+          content: '';
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.4;
+        }
+
+        .app-loader::before {
+          width: 400px;
+          height: 400px;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+          top: -100px;
+          left: -100px;
+          animation: float-orb 8s ease-in-out infinite;
+        }
+
+        .app-loader::after {
+          width: 300px;
+          height: 300px;
+          background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+          bottom: -50px;
+          right: -50px;
+          animation: float-orb 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-orb {
+          0%, 100% {
+            transform: translate(0, 0) scale(1);
+          }
+          50% {
+            transform: translate(30px, 30px) scale(1.1);
+          }
+        }
+
+        .loader-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          z-index: 1;
+        }
+
+        .loader-logo {
+          width: 80px;
+          height: 80px;
+          background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 100%);
+          border-radius: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 32px;
+          box-shadow: 0 8px 32px rgba(56, 189, 248, 0.4);
+          animation: logo-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logo-pulse {
+          0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 8px 32px rgba(56, 189, 248, 0.4);
+          }
+          50% {
+            transform: scale(1.05);
+            box-shadow: 0 12px 48px rgba(56, 189, 248, 0.6);
+          }
+        }
+
+        .loader-logo svg {
+          width: 44px;
+          height: 44px;
+          color: #0a0f1a;
+        }
+
+        .loader-title {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #f1f5f9;
+          margin-bottom: 8px;
+          letter-spacing: -0.02em;
+        }
+
+        .loader-subtitle {
+          font-size: 0.85rem;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 3px;
+          margin-bottom: 48px;
+        }
+
+        /* Loading bar */
+        .loader-bar-container {
+          width: 200px;
+          height: 4px;
+          background: rgba(148, 163, 184, 0.2);
+          border-radius: 2px;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .loader-bar {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 40%;
+          background: linear-gradient(90deg, #38bdf8, #06b6d4);
+          border-radius: 2px;
+          animation: loading-bar 1.5s ease-in-out infinite;
+          box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        @keyframes loading-bar {
+          0% {
+            left: -40%;
+          }
+          100% {
+            left: 100%;
+          }
+        }
+
+        .loader-status {
+          margin-top: 20px;
+          font-size: 0.75rem;
+          color: #38bdf8;
+          text-transform: uppercase;
+          letter-spacing: 2px;
+          animation: status-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes status-pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.5;
+          }
+        }
+      </style>
+      <div class="app-loader">
+        <div class="loader-content">
+          <div class="loader-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="loader-title">BVS Dashboard</div>
+          <div class="loader-subtitle">Analytics Platform</div>
+          <div class="loader-bar-container">
+            <div class="loader-bar"></div>
+          </div>
+          <div class="loader-status">Initializing System</div>
+        </div>
+      </div>
+      <noscript>You need to enable JavaScript to run this app.</noscript>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

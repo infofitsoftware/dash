@@ -1,0 +1,293 @@
+/* ============================================
+   CHART CARD - GLASSMORPHISM LIGHT THEME
+   ============================================ */
+
+.chart-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--glass-border);
+  transition: all var(--transition-normal);
+}
+
+.chart-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.chart-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-accent-primary);
+  font-weight: 500;
+  background: var(--color-accent-muted);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.chart-no-data {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 8px 12px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.chart-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.chart-export-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.chart-export-btn.active {
+  background: var(--color-accent-muted);
+  color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+}
+
+.chart-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2); /* 8px */
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+@media (max-width: 768px) {
+  .chart-card {
+    padding: var(--spacing-4); /* 16px */
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3); /* 12px */
+    margin-bottom: var(--spacing-4); /* 16px */
+  }
+
+  .chart-header h3 {
+    font-size: var(--font-size-lg); /* 16px */
+    width: 100%;
+  }
+
+  .chart-subtitle {
+    font-size: var(--font-size-xs); /* 8px */
+    padding: var(--spacing-1) var(--spacing-2); /* 4px 8px */
+  }
+
+  .chart-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .chart-toggle-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2); /* 8px */
+    width: 100%;
+  }
+
+  .chart-export-btn {
+    padding: var(--spacing-2) var(--spacing-3); /* 8px 12px */
+    font-size: var(--font-size-sm); /* 10px */
+    min-height: var(--touch-target-min); /* 44px */
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px);
+  }
+
+  .chart-no-data {
+    font-size: var(--font-size-sm); /* 10px */
+    padding: var(--spacing-2) var(--spacing-3); /* 8px 12px */
+  }
+
+  /* ResponsiveContainer height adjustment for mobile */
+  .chart-card .recharts-responsive-container {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-card {
+    padding: var(--spacing-3); /* 12px */
+  }
+
+  .chart-header h3 {
+    font-size: var(--font-size-md); /* 14px */
+  }
+
+  .chart-export-btn {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .chart-toggle-group {
+    flex-direction: column;
+  }
+}
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chart-toggle-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Top Users/Tenants List */
+.top-users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.user-item:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-accent-muted);
+}
+
+/* Rank Badge */
+.rank-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.stat-divider {
+  color: var(--color-text-muted);
+  opacity: 0.5;
+}
+
+/* No Data States */
+.no-chart-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  color: var(--color-text-muted);
+}
+
+.no-data-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-text-muted);
+}
+
+/* Recharts Dark Theme Overrides */
+.chart-card .recharts-cartesian-grid-horizontal line,
+.chart-card .recharts-cartesian-grid-vertical line {
+  stroke: rgba(148, 163, 184, 0.1);
+}
+
+.chart-card .recharts-text {
+  fill: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.chart-card .recharts-legend-item-text {
+  color: var(--color-text-secondary) !important;
+  font-size: 12px;
+}
+
+.chart-card .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.chart-card .recharts-tooltip-label {
+  color: var(--color-text-primary) !important;
+  font-weight: 600;
+}
+
+.chart-card .recharts-tooltip-item {
+  color: var(--color-text-secondary) !important;
+}

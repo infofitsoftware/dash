@@ -1,0 +1,485 @@
+/* ============================================
+   RESPONSIVE DESIGN SYSTEM
+   Mobile-first approach with breakpoints
+   ============================================ */
+
+:root {
+  /* Breakpoints */
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Touch target sizes (minimum 44x44px for accessibility) */
+  --touch-target-min: 44px;
+  --touch-target-comfortable: 48px;
+  --touch-target-large: 56px;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - VISIBILITY
+   ============================================ */
+
+/* Mobile only */
+@media (max-width: 767px) {
+  .mobile-only {
+    display: block !important;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+  .desktop-only {
+    display: block !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - TYPOGRAPHY
+   ============================================ */
+
+/* Mobile typography adjustments */
+@media (max-width: 767px) {
+  :root {
+    --font-size-xs: 0.625rem;    /* 10px */
+    --font-size-sm: 0.75rem;      /* 12px */
+    --font-size-md: 0.875rem;     /* 14px */
+    --font-size-lg: 1rem;         /* 16px */
+    --font-size-xl: 1.125rem;     /* 18px */
+    --font-size-2xl: 1.25rem;     /* 20px */
+    --font-size-3xl: 1.5rem;      /* 24px */
+    --font-size-4xl: 2rem;        /* 32px */
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - SPACING
+   ============================================ */
+
+/* Mobile spacing adjustments */
+@media (max-width: 767px) {
+  :root {
+    --spacing-mobile-1: 0.125rem;  /* 2px */
+    --spacing-mobile-2: 0.25rem;    /* 4px */
+    --spacing-mobile-3: 0.5rem;     /* 8px */
+    --spacing-mobile-4: 0.75rem;    /* 12px */
+    --spacing-mobile-5: 1rem;       /* 16px */
+    --spacing-mobile-6: 1.25rem;     /* 20px */
+    --spacing-mobile-7: 1.5rem;     /* 24px */
+    --spacing-mobile-8: 2rem;       /* 32px */
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - TOUCH TARGETS
+   ============================================ */
+
+/* Ensure all interactive elements meet touch target minimums */
+@media (max-width: 1023px) {
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"],
+  input[type="checkbox"],
+  input[type="radio"],
+  select,
+  .btn,
+  .clickable {
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+    padding: var(--spacing-2) var(--spacing-4);
+  }
+
+  /* Larger touch targets for primary actions */
+  .btn-primary,
+  .btn-lg {
+    min-height: var(--touch-target-comfortable);
+    padding: var(--spacing-3) var(--spacing-5);
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - CONTAINERS
+   ============================================ */
+
+@media (max-width: 767px) {
+  .container {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--spacing-5);
+    padding-right: var(--spacing-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - GRID SYSTEM
+   ============================================ */
+
+/* Mobile: Single column */
+@media (max-width: 767px) {
+  .grid-responsive {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-responsive-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-responsive-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-responsive-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid-responsive-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-responsive-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-responsive-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: Full columns */
+@media (min-width: 1024px) {
+  .grid-responsive-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-responsive-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-responsive-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - FLEXBOX
+   ============================================ */
+
+@media (max-width: 767px) {
+  .flex-mobile-col {
+    flex-direction: column;
+  }
+
+  .flex-mobile-wrap {
+    flex-wrap: wrap;
+  }
+
+  .items-mobile-start {
+    align-items: flex-start;
+  }
+
+  .justify-mobile-between {
+    justify-content: space-between;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - SCROLLING
+   ============================================ */
+
+/* Horizontal scroll container */
+.scroll-horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.scroll-horizontal::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-horizontal::-webkit-scrollbar-track {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.scroll-horizontal::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: var(--radius-sm);
+}
+
+.scroll-horizontal::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* Vertical scroll container */
+.scroll-vertical {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - MOBILE MENU/DRAWER
+   ============================================ */
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--color-bg-secondary);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
+  overflow-y: auto;
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--color-bg-overlay);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.mobile-drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - BOTTOM SHEET
+   ============================================ */
+
+.mobile-bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90vh;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+  overflow-y: auto;
+}
+
+.mobile-bottom-sheet.open {
+  transform: translateY(0);
+}
+
+.mobile-bottom-sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--color-border-medium);
+  border-radius: var(--radius-sm);
+  margin: var(--spacing-3) auto;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - TABLE TO CARD CONVERSION
+   ============================================ */
+
+@media (max-width: 767px) {
+  .table-mobile-card {
+    display: block;
+  }
+
+  .table-mobile-card thead {
+    display: none;
+  }
+
+  .table-mobile-card tbody {
+    display: block;
+  }
+
+  .table-mobile-card tr {
+    display: block;
+    margin-bottom: var(--spacing-4);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .table-mobile-card td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-2) 0;
+    border: none;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .table-mobile-card td:last-child {
+    border-bottom: none;
+  }
+
+  .table-mobile-card td::before {
+    content: attr(data-label);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    margin-right: var(--spacing-3);
+    flex-shrink: 0;
+  }
+
+  .table-mobile-card td:last-child::after {
+    content: '';
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - FORM ELEMENTS
+   ============================================ */
+
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    min-height: var(--touch-target-min);
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+
+  /* Date picker mobile optimization */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - CHART CONTAINERS
+   ============================================ */
+
+@media (max-width: 767px) {
+  .chart-container {
+    min-height: 250px;
+    overflow-x: auto;
+  }
+
+  .chart-container canvas,
+  .chart-container svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - MODAL/DIALOG
+   ============================================ */
+
+@media (max-width: 767px) {
+  .modal,
+  .dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .modal-content,
+  .dialog-content {
+    padding: var(--spacing-4);
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES - UTILITY CLASSES
+   ============================================ */
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Show on mobile */
+@media (min-width: 768px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide on tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* Hide on desktop */
+@media (min-width: 1024px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Full width on mobile */
+@media (max-width: 767px) {
+  .full-width-mobile {
+    width: 100% !important;
+  }
+}
+
+/* Text alignment */
+@media (max-width: 767px) {
+  .text-center-mobile {
+    text-align: center;
+  }
+
+  .text-left-mobile {
+    text-align: left;
+  }
+}

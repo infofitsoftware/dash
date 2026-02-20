@@ -1,0 +1,292 @@
+/* ============================================
+
+   FILTER INDICATOR - PROFESSIONAL STYLE
+
+   ============================================ */
+
+
+
+.filter-indicator {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  box-shadow: var(--shadow-sm);
+}
+
+
+
+.filter-indicator-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+
+}
+
+
+
+.filter-indicator-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-weight: 600;
+
+  color: var(--color-text-primary);
+
+  font-size: 0.9rem;
+
+}
+
+
+
+.filter-icon {
+
+  font-size: 16px;
+
+  color: var(--color-accent-primary);
+
+}
+
+
+
+.record-count {
+
+  color: var(--color-accent-primary);
+
+  font-weight: 700;
+
+  margin-left: 8px;
+
+  font-size: 1rem;
+
+}
+
+
+
+/* Clear All Button */
+
+.clear-all-filters-btn {
+
+  background: rgba(239, 68, 68, 0.1);
+
+  color: var(--color-danger);
+
+  border: 1px solid rgba(239, 68, 68, 0.3);
+
+  padding: 6px 14px;
+
+  border-radius: var(--radius-md);
+
+  cursor: pointer;
+
+  font-size: 0.8rem;
+
+  font-weight: 500;
+
+  transition: all var(--transition-fast);
+
+}
+
+
+
+.clear-all-filters-btn:hover {
+
+  background: var(--color-danger);
+
+  color: white;
+
+  border-color: var(--color-danger);
+
+}
+
+
+
+/* Filter Tags */
+
+.filter-tags {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+}
+
+
+
+.filter-tag {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  background: var(--glass-bg);
+
+  border: 1px solid var(--color-border);
+
+  color: var(--color-text-primary);
+
+  padding: 8px 14px;
+
+  border-radius: var(--radius-xl);
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+
+  transition: all var(--transition-fast);
+
+}
+
+
+
+.filter-tag:hover {
+
+  border-color: var(--color-border-hover);
+
+  background: var(--glass-bg-hover);
+
+}
+
+
+
+.filter-tag-remove {
+
+  background: rgba(239, 68, 68, 0.2);
+
+  color: var(--color-danger);
+
+  border: none;
+
+  border-radius: 50%;
+
+  width: 18px;
+
+  height: 18px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  line-height: 1;
+
+  padding: 0;
+
+  margin-left: 2px;
+
+  transition: all var(--transition-fast);
+
+}
+
+
+
+.filter-tag-remove:hover {
+
+  background: var(--color-danger);
+
+  color: white;
+
+  transform: scale(1.1);
+
+}
+
+
+
+/* Last Refreshed Badge */
+
+.last-refreshed-badge {
+
+  color: var(--color-text-muted);
+
+  font-weight: 400;
+
+  font-size: 0.8rem;
+
+  margin-left: 14px;
+
+  padding-left: 14px;
+
+  border-left: 1px solid var(--color-border);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+}
+
+
+
+.last-refreshed-badge::before {
+
+  content: '';
+
+  width: 6px;
+
+  height: 6px;
+
+  background: var(--color-success);
+
+  border-radius: 50%;
+
+}
+
+
+
+/* Minimal variant */
+
+.filter-indicator-minimal {
+
+  background: var(--color-bg-tertiary);
+
+  border-color: var(--color-border);
+
+  padding: 10px 16px;
+
+}
+
+
+
+.filter-indicator-minimal::before {
+
+  display: none;
+
+}
+
+
+
+.last-refreshed-text {
+
+  color: var(--color-text-muted);
+
+  font-size: 0.8rem;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+}
+
+

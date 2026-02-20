@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+vnev
+Tenv/
+pip-*.txt
+*.egg
+*.egg-info/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Environment variables — NEVER commit real .env files
+.env
+.env.*
+!.env.example
+!.env.*.example
+context.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# AWS / Lambda build artifacts
+.aws-sam/
+samconfig.toml
+*.zip
+lambda/parquet_to_rds/package/
+lambda/parquet_to_rds/layer/
+lambda/parquet_to_rds/layer-linux/
+lambda/parquet_to_rds/function-package/
+
+# SSL / Private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+
+# Test files / data
+*.parquet
+test.parquet
+
+# Local docs / scratch files
+context.txt
+explination.txt
+SUGGESTIONS.txt
+
+# Database
+*.db
+*.sqlite
+Metrics.MD
+
+# Root-level keep list
+# Keep only these root entries tracked going forward.
+/*
+!/.gitignore
+!/README.md
+!/.env.example
+!/changes.md
+!/quickstart.md
+!/setup.md
+!/backend/
+!/frontend/
+!/v2/
